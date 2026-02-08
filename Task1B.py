@@ -39,13 +39,7 @@ def run():
     print("Nearest 10 stations:", nearest)
     print("Farthest 10 stations:", farthest)
 
-def test():
-    stations = build_station_list()[:5]
-    print(stations)
-    sorted_stations = stations_by_distance(stations,(52.2053, 0.1218))
-    print(sorted_stations)
-
 
 if __name__ == "__main__":
     print("*** Task 1B: CUED Part IA Flood Warning System ***")
-    test()
+    run()
