@@ -31,6 +31,28 @@ def stations_by_distance(stations, p):
 
     return station_distance_list
 
+
+def stations_within_radius(stations, centre, r):
+    """
+    Returns list of all stations (as MonitoringStation objects) within a particular radius of a set of geographic coordinates.
+    
+    :param stations: list of MonitoringStation objects
+    :param centre: geographic coordinates (tuple)
+    :param r: radius
+    """
+
+    stations_within_radius_out = []
+    
+    for station in stations:
+        #find distance for all stations, add station to output list if within specified distance
+
+        distance = haversine(station.coord,centre)
+        if distance < r:
+            stations_within_radius_out.append(station)
+    
+    return stations_within_radius_out
+
+
 def rivers_by_station_number(stations, N):
     """Returns a list of N tuples with river names and greatest number of stations located on the river, sorted by the number of stations on the river.
     note: stations is a list of MonitoringStation objects, N may be exceeded if there are more than N rivers with the same number of stations."""
