@@ -2,6 +2,8 @@
 
 from floodsystem.geo import stations_by_distance 
 from floodsystem.geo import stations_within_radius
+from floodsystem.geo import rivers_with_station
+from floodsystem.geo import stations_by_river
 from floodsystem.station import MonitoringStation
 
 def test_stations_by_distance():
@@ -35,3 +37,35 @@ def test_stations_within_radius():
 
     assert len(result) == 2
     assert [station.name for station in result] == ['Surfleet Sluice', 'Hemingford']
+
+def test_rivers_with_station():
+
+    #test data
+    s1 = MonitoringStation("test_s_id", "test_m_id", "Bourton Dickler", (51.874767, -1.740083), "test_trange", "test_river1", "test_town")
+    s2 = MonitoringStation("test_s_id", "test_m_id", "Surfleet Sluice", (52.845991, -0.100848), "test_trange", "test_river2", "test_town")
+    s3 = MonitoringStation("test_s_id", "test_m_id", "Gaw Bridge", (50.976043, -2.793549), "test_trange", "test_river3", "test_town")
+    s4 = MonitoringStation("test_s_id", "test_m_id", "Hemingford", (52.323618, -0.101287), "test_trange", "test_river3", "test_town")
+    s5 = MonitoringStation("test_s_id", "test_m_id", "Swindon", (52.51274, -2.205945), "test_trange", "test_river2", "test_town")
+    test_list = [s1,s2,s3,s4,s5]
+
+    result = rivers_with_station(test_list)
+
+    assert len(result) == 3
+    assert result == {'test_river1','test_river2','test_river3'}
+
+def test_stations_by_river():
+
+    #test data
+    s1 = MonitoringStation("test_s_id", "test_m_id", "Bourton Dickler", (51.874767, -1.740083), "test_trange", "test_river1", "test_town")
+    s2 = MonitoringStation("test_s_id", "test_m_id", "Surfleet Sluice", (52.845991, -0.100848), "test_trange", "test_river2", "test_town")
+    s3 = MonitoringStation("test_s_id", "test_m_id", "Gaw Bridge", (50.976043, -2.793549), "test_trange", "test_river3", "test_town")
+    s4 = MonitoringStation("test_s_id", "test_m_id", "Hemingford", (52.323618, -0.101287), "test_trange", "test_river3", "test_town")
+    s5 = MonitoringStation("test_s_id", "test_m_id", "Swindon", (52.51274, -2.205945), "test_trange", "test_river2", "test_town")
+    test_list = [s1,s2,s3,s4,s5]
+
+    result = stations_by_river(test_list)
+
+    assert len(result) == 3
+    assert result['test_river1'] == ['Bourton Dickler']
+    assert result['test_river2'] == ['Surfleet Sluice','Swindon']
+    assert result['test_river3'] == ['Gaw Bridge','Hemingford']
