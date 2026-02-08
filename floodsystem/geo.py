@@ -53,6 +53,37 @@ def stations_within_radius(stations, centre, r):
     return stations_within_radius_out
 
 
+def rivers_with_station(stations):
+    """
+    Returns a set of all rivers with a monitoring station in a list of MonitoringStation objects with no duplicates
+    
+    :param stations: list of MonitoringStation objects
+    """
+
+    return {station.river for station in stations}
+
+
+def stations_by_river(stations):
+    """
+    Returns a dictionary that maps river names (the key) to a list of station objects on a particular river
+    
+    :param stations: list of MonitoringStation objects
+    """
+
+    #create output dictionary
+    stations_by_river_out = {}
+
+    for station in stations:
+        #check the river of each station to see if it is in the dictionary, if so, add name of station to corresponding list, if not, add river and station name.
+
+        river = station.river
+        if river in stations_by_river_out:
+            stations_by_river_out[river].append(station.name)
+        else:
+            stations_by_river_out[river] = [station.name]
+
+    return stations_by_river_out
+
 def rivers_by_station_number(stations, N):
     """Returns a list of N tuples with river names and greatest number of stations located on the river, sorted by the number of stations on the river.
     note: stations is a list of MonitoringStation objects, N may be exceeded if there are more than N rivers with the same number of stations."""
