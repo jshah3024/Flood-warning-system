@@ -7,3 +7,32 @@ geographical data.
 """
 
 from .utils import sorted_by_key  # noqa
+
+def rivers_by_station_number(stations, N):
+    """Returns a list of N tuples with river names and greatest number of stations located on the river, sorted by the number of stations on the river.
+    note: stations is a list of MonitoringStation objects, N may be exceeded if there are more than N rivers with the same number of stations."""
+
+    station_count = {} #create a dictionary to store the count of stations for each river
+    for station in stations:
+        river = station.river
+        if river in station_count:
+            station_count[river] += 1 #increases the value assigned to the key of the river's name if the river is already in the dictionary
+        else:
+            station_count[river] = 1
+
+    list_of_rivers = []
+    for river in station_count: #creates a list of tuples with the river name and the number of stations.
+        list_of_rivers.append((river, station_count[river]))
+
+    list_of_rivers.sort(key=lambda num: num[1], reverse=True) #sorts the list of tuples by the number of stations in descending order
+
+    final_list = []
+    for river in list_of_rivers: #creates a list of tuples with the river name and the number of stations for the top N rivers, including any repeats if there are more than N rivers with the same number of stations as the Nth river.
+        if len(final_list) < N:
+            final_list.append(river)
+        elif river[1] == final_list[-1][1]: #checks if the number of stations for the current river is equal to the number of stations [1] for the last river [-1].
+            final_list.append(river)
+        else:
+            break
+
+    return final_list
