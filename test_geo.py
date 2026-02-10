@@ -86,4 +86,4 @@ def test_rivers_by_station_number():
     test_list = [s1, s2, s3, s4, s5, s6, s7]
 
     result = rivers_by_station_number(test_list, 2)
-    assert result == [("B", 3), ("A", 2), ("C", 2)]
+    assert result == [("River B", 3), ("River A", 2), ("River C", 2)]
