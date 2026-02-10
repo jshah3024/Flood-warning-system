@@ -100,7 +100,9 @@ def rivers_by_station_number(stations, N):
     for river in station_count: #creates a list of tuples with the river name and the number of stations.
         list_of_rivers.append((river, station_count[river]))
 
-    list_of_rivers.sort(key=lambda num: num[1], reverse=True) #sorts the list of tuples by the number of stations in descending order
+    list_of_rivers = sorted_by_key(list_of_rivers, 1, reverse=True) #using function given in utils.py to sort the list of tuples by the number of stations in descending order. 
+
+    #list_of_rivers.sort(key=lambda num: num[1], reverse=True) #another method of sorting
 
     final_list = []
     for river in list_of_rivers: #creates a list of tuples with the river name and the number of stations for the top N rivers, including any repeats if there are more than N rivers with the same number of stations as the Nth river.
