@@ -16,7 +16,7 @@ def run():
     for each_station in inconsistent_stations: 
         list_of_stations.append(each_station.name)
 
-    list_of_stations.sort #alphabetically sort
+    list_of_stations.sort() #alphabetically sort
 
     print(list_of_stations)
 

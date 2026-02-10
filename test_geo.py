@@ -4,6 +4,9 @@ from floodsystem.geo import stations_by_distance
 from floodsystem.geo import stations_within_radius
 from floodsystem.geo import rivers_with_station
 from floodsystem.geo import stations_by_river
+from floodsystem.geo import rivers_by_station_number
+
+
 from floodsystem.station import MonitoringStation
 
 def test_stations_by_distance():
@@ -69,3 +72,18 @@ def test_stations_by_river():
     assert result['test_river1'] == ['Bourton Dickler']
     assert result['test_river2'] == ['Surfleet Sluice','Swindon']
     assert result['test_river3'] == ['Gaw Bridge','Hemingford']
+
+def test_rivers_by_station_number():
+    #test data 
+    s1 = MonitoringStation("test_s_id", "test_m_id", "test_name", (0.0, 0.0), (0.0, 1.0), "River A", "test_town")
+    s2 = MonitoringStation("test_s_id", "test_m_id", "test_name", (0.0, 0.0), (0.0, 1.0), "River B", "test_town")
+    s3 = MonitoringStation("test_s_id", "test_m_id", "test_name",(0.0, 0.0), (0.0, 1.0), "River C", "test_town")
+    s4 = MonitoringStation("test_s_id", "test_m_id", "test_name", (0.0, 0.0), (0.0, 1.0), "River A", "test_town")
+    s5 = MonitoringStation("test_s_id", "test_m_id", "test_name", (0.0, 0.0), (0.0, 1.0), "River B", "test_town")
+    s6 = MonitoringStation("test_s_id", "test_m_id", "test_name", (0.0, 0.0), (0.0, 1.0), "River B", "test_town")
+    s7 = MonitoringStation("test_s_id", "test_m_id", "test_name", (0.0, 0.0), (0.0, 1.0), "River C", "test_town")
+
+    test_list = [s1, s2, s3, s4, s5, s6, s7]
+
+    result = rivers_by_station_number(test_list, 2)
+    assert result == [("B", 3), ("A", 2), ("C", 2)]
