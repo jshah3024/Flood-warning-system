@@ -24,3 +24,20 @@ def stations_level_over_threshold(stations, tol):
     list_of_stations = sorted_by_key(list_of_stations, 1, reverse=True) #using function given in utils.py to sort the list of tuples in descending order of the relative water level. 
 
     return list_of_stations
+
+def stations_highest_rel_level(stations, N):
+    """Returns a list (of tuples) of N stations with highest relative water level, sorted in descending order. """
+    
+    # Create list of all stations, relative level (note dictionary not needed)
+    
+    stations_with_levels = []
+    for station in stations: 
+        relative_level = station.relative_water_level()
+
+        if relative_level is None: 
+            continue
+        stations_with_levels.append((station, relative_level)) #use double brackets to append a tuple
+
+    stations_with_levels = sorted_by_key(stations_with_levels, 1, reverse=True) #sorting by descending order of relative water levels
+
+    return stations_with_levels[:N] #returns first N elements of list
