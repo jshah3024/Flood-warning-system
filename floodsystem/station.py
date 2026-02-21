@@ -28,7 +28,7 @@ class MonitoringStation:
         self.river = river
         self.town = town
 
-        self.latest_level = None
+        self.latest_level = None #float value assigned in stationdata submodule
 
     def __repr__(self):
         d = "Station name:     {}\n".format(self.name)
@@ -49,6 +49,18 @@ class MonitoringStation:
          else: 
               return True
          
+    def relative_water_level(self):
+        """Return the latest water level as a fraction of the typical range."""
+        # For not available or inconsistent data
+        if self.latest_level is None:
+            return None
+
+        # Uses function from Task 1F to test for inconsistency (if typical range is None, low or high data is missing or high < low).
+        if not self.typical_range_consistent():
+            return None
+
+        # Calculates relative level, equals 0.0 at low (when latest = low), and 1.0 at high (when latest = high)
+        return (self.latest_level - self.typical_range[0]) / (self.typical_range[1] - self.typical_range[0])
 
 def inconsistent_typical_range_stations(stations):
     #making list of station objects with inconsistent typical range data.
