@@ -44,6 +44,8 @@ class MonitoringStation:
          #checking if the data exists in self.typical_range
          if self.typical_range is None: 
               return False
+         elif self.typical_range[0] is None or self.typical_range[1] is None:
+            return False
          elif self.typical_range[0] > self.typical_range[1]:
               return False
          else: 
