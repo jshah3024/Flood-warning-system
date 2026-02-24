@@ -13,9 +13,7 @@ def test_plot_water_levels():
     s1 = MonitoringStation("test_s_id", "test_m_id", "test_name", (0.0, 0.0), (0.5, 1.5), "test_river", "test_town")
     s2 = MonitoringStation("test_s_id", "test_m_id", "test_name", (0.0, 0.0), None, "test_river", "test_town") #inconsistent values (low > high)
 
-    dates = [
-        datetime.datetime(2022, 1, 1),
-        datetime.datetime(2022, 1, 2),]
+    dates = [datetime(2022, 1, 1), datetime(2022, 1, 2)]
     
     levels = [0.6, 1.4]
 
