@@ -4,8 +4,7 @@ from floodsystem.stationdata import build_station_list, update_water_levels
 def run():
     """Requirements for Task 2C"""
 
-    # Print the N rivers with the greatest number of monitoring stations, sorted by the number of stations (list may be greater than N if there are rivers with equal monitoring stations as the Nth river). 
-
+    # Print the N rivers with the highest relative water level. 
     N = 10
     stations = build_station_list()
     update_water_levels(stations)
