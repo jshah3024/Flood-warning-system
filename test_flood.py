@@ -9,7 +9,7 @@ def test_relative_water_level():
 
 
     #test data
-    s1 = MonitoringStation("test_s_id", "test_m_id", "test_name", (0.0, 0.0), (0.4, 1.6), "test_river", "test_town")
+    s1 = MonitoringStation("test_s_id", "test_m_id", "test_name", (0.0, 0.0), (0.0, 2.0), "test_river", "test_town")
     s2 = MonitoringStation("test_s_id", "test_m_id", "test_name", (0.0, 0.0), (2.0, 1.0), "test_river", "test_town") #inconsistent values (low > high)
     s3 = MonitoringStation("test_s_id", "test_m_id", "test_name", (0.0, 0.0), None, "test_river", "test_town") #no typical range
     s4 = MonitoringStation("test_s_id", "test_m_id", "test_name", (0.0, 0.0), (0.5, 5.5), "test_river", "test_town")
