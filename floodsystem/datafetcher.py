@@ -123,7 +123,7 @@ def fetch_measure_levels(measure_id, dt):
     now = datetime.datetime.utcnow()
 
     # Start time for data
-    start = now - datetime.timedelta(days=dt)
+    start = now - dt
 
     # Construct URL for fetching data
     url_base = measure_id
