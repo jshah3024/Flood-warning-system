@@ -78,9 +78,9 @@ def stations_by_river(stations):
 
         river = station.river
         if river in stations_by_river_out:
-            stations_by_river_out[river].append(station.name)
+            stations_by_river_out[river].append(station)
         else:
-            stations_by_river_out[river] = [station.name]
+            stations_by_river_out[river] = [station]
 
     return stations_by_river_out
 

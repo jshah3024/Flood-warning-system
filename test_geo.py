@@ -69,9 +69,9 @@ def test_stations_by_river():
     result = stations_by_river(test_list)
 
     assert len(result) == 3
-    assert result['test_river1'] == ['Bourton Dickler']
-    assert result['test_river2'] == ['Surfleet Sluice','Swindon']
-    assert result['test_river3'] == ['Gaw Bridge','Hemingford']
+    assert result['test_river1'] == [s1]
+    assert result['test_river2'] == [s2,s5]
+    assert result['test_river3'] == [s3,s4]
 
 def test_rivers_by_station_number():
     #test data 
