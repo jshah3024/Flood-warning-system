@@ -1,6 +1,6 @@
 """Unit test for the plot module"""
 
-from floodsystem.plot import plot_water_levels
+from floodsystem.plot import plot_water_levels, plot_water_level_with_fit
 
 from floodsystem.station import MonitoringStation
 

@@ -1,9 +1,10 @@
 """This module plots recorded data for water levels against dates/times.
 
 """
-
+import matplotlib
 import matplotlib.pyplot as plt
 from datetime import datetime, timedelta
+from floodsystem.analysis import polyfit
 
 
 def plot_water_levels(station, dates, levels):
