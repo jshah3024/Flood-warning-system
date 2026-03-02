@@ -21,7 +21,7 @@ def run():
     for river in rivers_to_test:
         stations_on_river = stations_by_river_dict[river]
         print(river)
-        print(sorted(stations_on_river))
+        print(sorted(station.name for station in stations_on_river))
     
 
 if __name__ == "__main__":
