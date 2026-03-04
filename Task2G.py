@@ -39,6 +39,10 @@ def run():
     poly_order = 4 #Order of polynomial used for curve fitting
     ###
 
+    ### Control parameters
+    do_all_towns = False #set whether to stop after a number of towns have been evaluated
+    no_to_evaluate = 3 #set stop value
+    ###
 
     print(f"Towns to evaluate: {no_of_towns}")
 
@@ -90,24 +94,27 @@ def run():
 
         print(f"Towns evaluated: {town_counter}/{no_of_towns}")
 
-        if town_counter > 5:
-            break
+        if not do_all_towns:
+            if town_counter == no_to_evaluate:
+                break
     
-    print(town_weight_sum_list)
+    #uncomment to view weight sums to adjust margins
+    #print(town_weight_sum_list)
+
     town_weight_sum_list_sorted = sorted_by_key(town_weight_sum_list, 1, True)
 
-    town_risk_level_out = []
+    town_risk_level_out = {}
 
     #assign risk level based on risk weight
     for town in town_weight_sum_list_sorted:
         if town[1] < 1.5:
-            town_risk_level_out.append((town[0],"Low"))
+            town_risk_level_out[town[0]] = "Low"
         elif town[1] < 3.0:
-            town_risk_level_out.append((town[0],"Moderate"))
+            town_risk_level_out[town[0]] = "Moderate"
         elif town[1] < 4.5:
-            town_risk_level_out.append((town[0],"High"))
+            town_risk_level_out[town[0]] = "High"
         else:
-            town_risk_level_out.append((town[0],"Severe"))
+            town_risk_level_out[town[0]] = "Severe"
     
     print(town_risk_level_out)
 
